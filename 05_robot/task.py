@@ -17,4 +17,5 @@ class Robot:
     population = 0
 
     def __init__(self, name):
-        pass  # delete this line and write your code
+        self.name = name
+        Robot.population += 1
