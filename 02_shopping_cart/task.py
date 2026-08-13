@@ -11,10 +11,10 @@ class ShoppingCart:
     """
 
     def __init__(self):
-        pass  # delete this line and write your code
+        self.items = {}
 
     def add_item(self, name, price):
-        pass  # delete this line and write your code
+         self.items.update({name: price})
 
     def total(self):
-        pass  # delete this line and write your code
+        return sum(self.items.values())
