@@ -16,13 +16,17 @@ class BankAccount:
     """
 
     def __init__(self, owner, balance=0):
-        pass  # delete this line and write your code
+        self.owner = owner
+        self.balance = balance
 
     def deposit(self, amount):
-        pass  # delete this line and write your code
+        self.balance += amount
 
     def withdraw(self, amount):
-        pass  # delete this line and write your code
+        self.balance -= amount
 
     def transfer(self, other_account, amount):
-        pass  # delete this line and write your code
+        self.withdraw(amount)
+        other_account.deposit(amount)
+
+        return f"Transferred ${amount} from {self.owner} to {other_account.owner}"

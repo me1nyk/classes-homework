@@ -14,10 +14,33 @@ class Student:
     """
 
     def __init__(self, name):
-        pass  # delete this line and write your code
+        self.name = name
+        self.grades = []
+
 
     def add_grade(self, grade):
-        pass  # delete this line and write your code
+        self.grades.append((grade))
+
 
     def average_grade(self):
-        pass  # delete this line and write your code
+       if len(self.grades) == 0:
+            return 0
+
+       total = 0
+       for grade in self.grades:
+            total += grade
+       return total / len(self.grades)
+
+
+
+s = Student("Alex")
+s.add_grade(80)
+s.add_grade(90)
+s.add_grade(100)
+
+
+print("Name:", s.name)
+
+print("Grades:", s.grades)
+
+print("Average grade:", s.average_grade())

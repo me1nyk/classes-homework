@@ -1,3 +1,6 @@
+from os import name
+
+
 class ShoppingCart:
     """
     Represents a shopping cart that holds (name, price) items and can
@@ -11,10 +14,25 @@ class ShoppingCart:
     """
 
     def __init__(self):
-        pass  # delete this line and write your code
+        self.items = []
 
     def add_item(self, name, price):
-        pass  # delete this line and write your code
+        self.items.append((name, price))
 
     def total(self):
-        pass  # delete this line and write your code
+        total_price = 0
+        for item in self.items:
+            total_price += item[1]
+
+        return total_price
+
+cart = ShoppingCart()
+cart.add_item("apple", 2.5)
+cart.add_item("bread", 3.0)
+
+print("Items:", cart.items)
+print("Number of items:", len(cart.items))
+print("Total:", cart.total())
+
+
+

@@ -2,8 +2,7 @@ class Book:
     """Represents a single book with a title."""
 
     def __init__(self, title):
-        pass  # delete this line and write your code
-
+        self.title = title
 
 class Library:
     """
@@ -25,10 +24,15 @@ class Library:
     """
 
     def __init__(self):
-        pass  # delete this line and write your code
+        self.available_books = []
 
     def add_book(self, book):
-        pass  # delete this line and write your code
+        self.available_books.append(book)
 
     def checkout(self, title):
-        pass  # delete this line and write your code
+        for book in self.available_books:
+            if book.title == title:
+                self.available_books.remove(book)
+                return f"You checked out {title}"
+
+        return f"{title} is not available"

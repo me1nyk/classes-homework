@@ -13,7 +13,18 @@ class Car:
     """
 
     def __init__(self, make, model):
-        pass  # delete this line and write your code
+        self.make = make
+        self.model = model
+        self.mileage = 0
 
     def drive(self, miles):
-        pass  # delete this line and write your code
+        self.mileage += miles
+
+        return f"{self.make} {self.model} now has {self.mileage} miles"
+
+
+car = Car("Toyota", "Corolla")
+
+print(car.drive(100))
+print(car.drive(50))
+print(car.mileage)
